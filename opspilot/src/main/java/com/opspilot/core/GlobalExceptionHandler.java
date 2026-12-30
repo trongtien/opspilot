@@ -1,15 +1,10 @@
-package com.opspilot.filters;
+package com.opspilot.core;
 
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.servlet.resource.NoResourceFoundException;
-
-import com.opspilot.core.ApiResponses;
-import com.opspilot.core.ErrorCodeEnum;
-import com.opspilot.core.ResponseDTO;
-import com.opspilot.exceptions.BusinessException;
 
 import lombok.extern.slf4j.Slf4j;
 
@@ -36,10 +31,7 @@ public class GlobalExceptionHandler {
     public ResponseEntity<ResponseDTO<?>> handleException(
             Exception ex) {
 
-        log.error("Unexpected system error", ex.getMessage());
-        log.error("-->", ex.getClass());
-        log.error("-->", ex.getCause());
-        log.error("-->", ex.getStackTrace().toString());
+        this.printLogException(ex);
         return assertExceptionResponse(ex);
     }
 
@@ -50,6 +42,8 @@ public class GlobalExceptionHandler {
                     case INTERNAL -> ApiResponses.InternalServerError(null);
                     case NOT_FOUND -> ApiResponses.NotFound(businessException.getMessage());
                     case VALIDATION -> ApiResponses.BadRequest(null);
+                    case RATE_LIMIT -> ApiResponses.RateLimit();
+                    case UNAUTHORIZED -> ApiResponses.Unauthorized();
                     default -> ApiResponses.InternalServerError(null);
                 };
 
@@ -70,8 +64,17 @@ public class GlobalExceptionHandler {
                 .body(ApiResponses.NotFound(null));
         }
 
+        this.printLogException(exception);
+
         return ResponseEntity
-                .status(ErrorCodeEnum.INTERNAL.getStatusValue())
-                .body(ApiResponses.InternalServerError(null));
+                .status(ErrorCodeEnum.UNAUTHORIZED.getStatusValue())
+                .body(ApiResponses.Unauthorized());
+    }
+
+    private void  printLogException(Throwable exception) {
+        log.error("Unexpected system error", exception.getMessage());
+        log.error("-->", exception.getClass());
+        log.error("-->", exception.getCause());
+        log.error("-->", exception.getStackTrace().toString());
     }
 }

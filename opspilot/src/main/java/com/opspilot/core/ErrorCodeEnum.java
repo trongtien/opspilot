@@ -12,8 +12,10 @@ public enum ErrorCodeEnum {
     BAD_REQUEST("CODE_BAD_REQUEST", HttpStatus.BAD_REQUEST, "Bad request"),
     VALIDATION("CODE_VALIDATE_FIELD", HttpStatus.BAD_REQUEST, "Validation failed"),
     NOT_FOUND("CODE_NOT_FOUND", HttpStatus.NOT_FOUND, "Not found"),
-    INTERNAL("CODE_SERVER_ERROR", HttpStatus.INTERNAL_SERVER_ERROR, "Internal server error");
-
+    INTERNAL("CODE_SERVER_ERROR", HttpStatus.INTERNAL_SERVER_ERROR, "Internal server error"),
+    RATE_LIMIT("CODE_RATE_LIMIT", HttpStatus.LOCKED, "Limit request"),
+    UNAUTHORIZED("CODE_UNAUTHORIZED", HttpStatus.UNAUTHORIZED, "Unauthorized");
+    
     private final String code;
     private final HttpStatus status;
     private final String defaultMessage;

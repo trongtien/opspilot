@@ -1,8 +1,8 @@
 package com.opspilot.exceptions;
 import org.junit.jupiter.api.Test;
 
+import com.opspilot.core.BusinessException;
 import com.opspilot.core.ErrorCodeEnum;
-import com.opspilot.exceptions.BusinessException;
 
 import static org.assertj.core.api.Assertions.assertThat;
 

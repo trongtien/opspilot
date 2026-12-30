@@ -1,0 +1,19 @@
+CREATE SCHEMA IF NOT EXISTS identity;
+
+CREATE SCHEMA IF NOT EXISTS agent_management;
+
+CREATE SCHEMA IF NOT EXISTS tool_registry;
+
+CREATE SCHEMA IF NOT EXISTS task_management;
+
+CREATE SCHEMA IF NOT EXISTS agent_runtime;
+
+CREATE SCHEMA IF NOT EXISTS orchestration;
+
+CREATE SCHEMA IF NOT EXISTS policy_approval;
+
+CREATE SCHEMA IF NOT EXISTS knowledge_management;
+
+CREATE SCHEMA IF NOT EXISTS audit_observability;
+
+CREATE SCHEMA IF NOT EXISTS platform;

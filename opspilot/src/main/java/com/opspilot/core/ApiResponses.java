@@ -26,6 +26,18 @@ public class ApiResponses {
         return ResponseDTO.builder().data(null).meta(meta).build(); 
     }
 
+    public static ResponseDTO<?> RateLimit() {
+        var meta = new MetadataDTO(null, ErrorCodeEnum.RATE_LIMIT);
+
+        return ResponseDTO.builder().data(null).meta(meta).build(); 
+    }
+
+    public static ResponseDTO<?> Unauthorized() {
+        var meta = new MetadataDTO(null, ErrorCodeEnum.UNAUTHORIZED);
+
+        return ResponseDTO.builder().data(null).meta(meta).build(); 
+    }
+
     public static ResponseDTO<?> InternalServerError(String error) {
         var meta = new MetadataDTO(null, ErrorCodeEnum.INTERNAL, error);
         return ResponseDTO.builder().data(null).meta(meta).build(); 

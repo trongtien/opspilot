@@ -1,6 +1,4 @@
-package com.opspilot.exceptions;
-
-import com.opspilot.core.ErrorCodeEnum;
+package com.opspilot.core;
 
 import lombok.Getter;
 

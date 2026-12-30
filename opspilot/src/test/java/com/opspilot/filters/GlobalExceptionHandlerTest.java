@@ -2,8 +2,9 @@ package com.opspilot.filters;
 
 import org.junit.jupiter.api.Test;
 
+import com.opspilot.core.BusinessException;
 import com.opspilot.core.ErrorCodeEnum;
-import com.opspilot.exceptions.BusinessException;
+import com.opspilot.core.GlobalExceptionHandler;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
