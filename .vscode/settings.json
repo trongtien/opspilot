@@ -1,0 +1,46 @@
+{
+    "maven.view": "hierarchical",
+    "java.compile.nullAnalysis.mode": "disabled",
+    "java.debug.settings.onBuildFailureProceed": true,
+    "java.debug.settings.vmArgs": "--add-opens=java.base/java.lang=ALL-UNNAMED",
+    "java.test.config": {
+        "vmArgs": [
+            "--add-opens=java.base/java.lang=ALL-UNNAMED",
+            "--add-opens=java.base/java.util=ALL-UNNAMED",
+            "--add-opens=java.base/java.lang.reflect=ALL-UNNAMED",
+            "--add-opens=java.base/java.io=ALL-UNNAMED",
+            "--add-opens=java.base/java.net=ALL-UNNAMED",
+            "--add-opens=java.base/java.text=ALL-UNNAMED",
+            "--add-opens=java.base/sun.net.spi=ALL-UNNAMED",
+            "--add-opens=java.base/java.util.regex=ALL-UNNAMED"
+        ]
+    },
+    "java.configuration.updateBuildConfiguration": "interactive",
+    "java.configuration.runtimes": [
+        {
+            "name": "JavaSE-21",
+            "path": "/usr/lib/jvm/java-21-openjdk-amd64",
+            "default": true
+        }
+    ],
+    "java.debug.settings.console": "internalConsole",
+    "java.completion.maxResults": 30,
+    "java.import.gradle.enabled": false,
+    "gradle.autoDetect": "off",
+    "boot-java.java.reconcilers": false,
+    "boot-java.highlight-codelens.on": false,
+    "boot-java.java.codelens-over-query-methods": false,
+    "boot-java.java.codelens-web-configs-on-controller-classes": false,
+    "files.watcherExclude": {
+        "**/target/**": true
+    },
+    "search.exclude": {
+        "**/target": true
+    },
+    "java.format.settings.url": "eclipse-formatter.xml",
+    "editor.inlineSuggest.enabled": false,
+    "github.copilot.nextEditSuggestions.enabled": false,
+    "github.copilot.enable": {
+        "*": false
+    }
+}

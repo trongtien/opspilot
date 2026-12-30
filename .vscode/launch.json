@@ -1,0 +1,16 @@
+{
+    "configurations": [
+        {
+            "type": "java",
+            "name": "Spring Boot-App<com.tranfer-api>",
+            "request": "launch",
+            "cwd": "${workspaceFolder}",
+            "mainClass": "com.tranfer.App",
+            "projectName": "com.tranfer-api",
+            "args": "",
+            "envFile": "${workspaceFolder}/.env",
+            "console": "internalConsole",
+            "vmArgs": "--add-opens=java.base/java.lang=ALL-UNNAMED"
+        }
+    ]
+}
