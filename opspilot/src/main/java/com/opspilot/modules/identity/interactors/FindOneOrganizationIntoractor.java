@@ -13,7 +13,7 @@ import com.opspilot.modules.identity.models.OrganizationSlug;
 import com.opspilot.modules.identity.port.OrganizationRepository;
 
 @Service
-public class FindOneOrganizationIntoractor extends  BusinessInteractor<Organization, FindOneOrganizationCommand>{
+public class FindOneOrganizationIntoractor extends BusinessInteractor<Organization, FindOneOrganizationCommand>{
     private final OrganizationRepository organizationRepository;
 
     public FindOneOrganizationIntoractor(

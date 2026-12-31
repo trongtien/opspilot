@@ -11,5 +11,6 @@ public interface OrganizationRepository {
     Optional<Organization> findById(OrganizationId id);
     Optional<Organization> findBySlug(OrganizationSlug slug);
     Organization save(Organization organization);
+    int update(OrganizationId id, Organization organization);
     Optional<Organization> findByIdAndSlug(OrganizationId id, OrganizationSlug slug);
 }

@@ -54,4 +54,13 @@ public class OrganizationDataSource implements OrganizationRepository{
 		return springJpaOrganizationRepository.findByIdAndSlug(id.value(), slug.value())
             .map(organizationPersistenceMapper::toDomain);
 	}
+
+    @Override
+    public int update(OrganizationId id, Organization organization) {
+        var entity = organizationPersistenceMapper.toEntity(organization);
+        return springJpaOrganizationRepository.updateById(
+            id.value(),
+            entity
+        );
+    }
 }

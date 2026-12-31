@@ -1,14 +1,13 @@
 package com.opspilot.modules.identity.interactors;
 
 import com.opspilot.modules.identity.persistence.datasource.OrganizationDataSource;
-import java.time.Clock;
-import java.time.Instant;
 
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import com.opspilot.core.BusinessException;
 import com.opspilot.core.BusinessInteractor;
+import com.opspilot.core.DateTimeService;
 import com.opspilot.core.ErrorCodeEnum;
 import com.opspilot.modules.identity.command.CreateOrganizationCommand;
 import com.opspilot.modules.identity.models.Organization;
@@ -22,14 +21,14 @@ import com.opspilot.modules.identity.port.OrganizationRepository;
 public class CreateOrganizationIntoractor extends BusinessInteractor<Organization,CreateOrganizationCommand>{
 
     private final OrganizationDataSource organizationDataSource;
-    private final Clock clock;
+    private final DateTimeService dateTimeService;
     private final OrganizationRepository organizationRepository;
 
     public CreateOrganizationIntoractor(
-        Clock clock,
+        DateTimeService dateTimeService,
         OrganizationRepository organizationRepository, OrganizationDataSource organizationDataSource
     ) {
-        this.clock = clock;
+        this.dateTimeService = dateTimeService;
         this.organizationRepository = organizationRepository;
         this.organizationDataSource = organizationDataSource;
     }
@@ -47,14 +46,13 @@ public class CreateOrganizationIntoractor extends BusinessInteractor<Organizatio
             );
         }
 
-        Instant now = Instant.now(clock);
 
         Organization organization = Organization.create(
-                OrganizationId.generator(),
-                OrganizationName.of(cmd.name()),
-                slug,
-                cmd.description(),
-                now
+            OrganizationId.generator(),
+            OrganizationName.of(cmd.name()),
+            slug,
+            cmd.description(),
+            dateTimeService.datetimeNow()
         );
         try {
             organization = organizationRepository.save(organization);
