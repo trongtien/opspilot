@@ -56,8 +56,11 @@ public class CreateOrganizationIntoractor extends BusinessInteractor<Organizatio
                 cmd.description(),
                 now
         );
-
-        organization = organizationRepository.save(organization);
-		return organization;
+        try {
+            organization = organizationRepository.save(organization);
+            return organization;
+        } catch (Exception e) {
+            throw new BusinessException(ErrorCodeEnum.INTERNAL, "", e.getCause());
+        }
 	}
 }

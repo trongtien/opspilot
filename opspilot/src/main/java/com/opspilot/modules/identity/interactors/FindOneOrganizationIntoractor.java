@@ -26,6 +26,12 @@ public class FindOneOrganizationIntoractor extends  BusinessInteractor<Organizat
     @Transactional(readOnly = true)
 	public Organization execute(FindOneOrganizationCommand cmd) {
         cmd.validate();
+        var organization = this.loadDataSource(cmd);
+
+        return organization;
+	}
+
+    private Organization loadDataSource(FindOneOrganizationCommand cmd) {
         Organization organization;
         OrganizationId id;
         OrganizationSlug slug;
@@ -46,7 +52,7 @@ public class FindOneOrganizationIntoractor extends  BusinessInteractor<Organizat
         }
 
         return organization;
-	}
+    }
 
     private BusinessException assertEmptyValue() {
         return new BusinessException(ErrorCodeEnum.BAD_REQUEST, "Can not query organization"); 
