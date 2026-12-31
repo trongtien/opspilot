@@ -24,7 +24,7 @@
         }
     ],
     "java.debug.settings.console": "internalConsole",
-    "java.completion.maxResults": 30,
+    "java.completion.maxResults": 200,
     "java.import.gradle.enabled": false,
     "gradle.autoDetect": "off",
     "boot-java.java.reconcilers": false,
@@ -39,6 +39,8 @@
     },
     "java.format.settings.url": "eclipse-formatter.xml",
     "editor.inlineSuggest.enabled": false,
+    "editor.suggestOnTriggerCharacters": true,
+    "editor.quickSuggestions": { "other": true, "comments": false, "strings": false },
     "github.copilot.nextEditSuggestions.enabled": false,
     "github.copilot.enable": {
         "*": false
