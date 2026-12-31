@@ -10,4 +10,8 @@ public class StringTransform {
         String normalized = value.trim();
         return normalized.isEmpty() ? null : normalized;
    }
+
+   public static boolean notString(String value) {
+        return value == null || value.trim().isEmpty();
+   }
 }
