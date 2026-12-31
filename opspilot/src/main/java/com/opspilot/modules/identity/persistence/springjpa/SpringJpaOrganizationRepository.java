@@ -10,4 +10,5 @@ import com.opspilot.modules.identity.persistence.entities.OrganizationJpaEntity;
 public interface SpringJpaOrganizationRepository  extends JpaRepository<OrganizationJpaEntity, UUID> {
     boolean existsBySlug(String slug);
     Optional<OrganizationJpaEntity> findBySlug(String slug);
+    Optional<OrganizationJpaEntity> findByIdAndSlug(UUID id, String slug);
 }
