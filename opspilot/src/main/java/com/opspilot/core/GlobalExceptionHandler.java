@@ -39,12 +39,17 @@ public class GlobalExceptionHandler {
          if(exception instanceof BusinessException businessException) {
             ResponseDTO<?> payload  = switch (businessException.getErrorCode()) {
                     case BAD_REQUEST -> ApiResponses.BadRequest(businessException.getMessage());
-                    case INTERNAL -> ApiResponses.InternalServerError(null);
                     case NOT_FOUND -> ApiResponses.NotFound(businessException.getMessage());
                     case VALIDATION -> ApiResponses.BadRequest(null);
                     case RATE_LIMIT -> ApiResponses.RateLimit();
-                    case UNAUTHORIZED -> ApiResponses.Unauthorized();
-                    default -> ApiResponses.InternalServerError(null);
+                    case UNAUTHORIZED -> {
+                        this.printLogException(businessException);
+                        yield ApiResponses.Unauthorized();
+                    }
+                    default -> {
+                      this.printLogException(businessException);
+                      yield ApiResponses.InternalServerError(null);
+                    }
                 };
 
             return ResponseEntity
@@ -71,7 +76,7 @@ public class GlobalExceptionHandler {
                 .body(ApiResponses.Unauthorized());
     }
 
-    private void  printLogException(Throwable exception) {
+    private void printLogException(Throwable exception) {
         log.error("Unexpected system error", exception.getMessage());
         log.error("-->", exception.getClass());
         log.error("-->", exception.getCause());
