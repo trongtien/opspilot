@@ -47,7 +47,7 @@ public class CreateOrganizationIntoractor extends BusinessInteractor<Organizatio
 
 
         Organization organization = Organization.create(
-            OrganizationId.generator(),
+            OrganizationId.generate(),
             OrganizationName.of(cmd.name()),
             slug,
             cmd.description(),

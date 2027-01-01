@@ -1,9 +1,11 @@
 package com.opspilot.core;
 
 import org.springframework.http.ResponseEntity;
+import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 import org.springframework.web.servlet.resource.NoResourceFoundException;
 
 import lombok.extern.slf4j.Slf4j;
@@ -23,15 +25,23 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(NoResourceFoundException.class)
     public ResponseEntity<ResponseDTO<?>> handleNotFoundException(NoResourceFoundException ex) {
-        log.warn("Router not found", ex.getMessage());
+        log.warn("Router not found: {}", ex.getMessage());
         return assertExceptionResponse(ex);
+    }
+
+    @ExceptionHandler(MethodArgumentTypeMismatchException.class)
+    public ResponseEntity<ResponseDTO<?>> handleTypeMismatchException(MethodArgumentTypeMismatchException ex) {
+        return badRequest(ex.getName() + " is invalid");
+    }
+
+    @ExceptionHandler(HttpMessageNotReadableException.class)
+    public ResponseEntity<ResponseDTO<?>> handleNotReadableException(HttpMessageNotReadableException ex) {
+        return badRequest("Request body is invalid");
     }
 
     @ExceptionHandler(Exception.class)
     public ResponseEntity<ResponseDTO<?>> handleException(
             Exception ex) {
-
-        this.printLogException(ex);
         return assertExceptionResponse(ex);
     }
 
@@ -72,14 +82,17 @@ public class GlobalExceptionHandler {
         this.printLogException(exception);
 
         return ResponseEntity
-                .status(ErrorCodeEnum.UNAUTHORIZED.getStatusValue())
-                .body(ApiResponses.Unauthorized());
+                .status(ErrorCodeEnum.INTERNAL.getStatusValue())
+                .body(ApiResponses.InternalServerError(null));
+    }
+
+    private ResponseEntity<ResponseDTO<?>> badRequest(String message) {
+        return ResponseEntity
+                .status(ErrorCodeEnum.BAD_REQUEST.getStatusValue())
+                .body(ApiResponses.BadRequest(message));
     }
 
     private void printLogException(Throwable exception) {
-        log.error("Unexpected system error", exception.getMessage());
-        log.error("-->", exception.getClass());
-        log.error("-->", exception.getCause());
-        log.error("-->", exception.getStackTrace().toString());
+        log.error("Unexpected system error", exception);
     }
 }

@@ -1,9 +1,5 @@
 package com.opspilot.modules.identity.models;
 
-import java.util.EnumSet;
-
-import com.opspilot.core.BusinessException;
-import com.opspilot.core.ErrorCodeEnum;
 import com.opspilot.core.StringTransform;
 
 import lombok.Getter;
@@ -21,30 +17,8 @@ public enum OrganizationStatus {
     }
 
     public static OrganizationStatus of(String value) {
-        if(StringTransform.notString(value)) {
-            throw new BusinessException(
-                ErrorCodeEnum.BAD_REQUEST,
+        return StringTransform.tranformClassStatus(OrganizationStatus.class, value,
                 "Organization invalid valud"
-            );
-        }
-
-        var valueTrim = value.trim().toUpperCase();
-        return EnumSet.allOf(OrganizationStatus.class)
-            .stream()
-            .filter(s -> s.status.equals(valueTrim))
-            .findFirst()
-            .orElseThrow(() ->  new BusinessException(
-                ErrorCodeEnum.BAD_REQUEST,
-                "Organization invalid valud"
-                )
-            );
-    }
-
-
-    static BusinessException assertInvalidValue() {
-        return new BusinessException(
-                ErrorCodeEnum.BAD_REQUEST,
-                "Organization invalid valud"
-            );
+        );
     }
 }

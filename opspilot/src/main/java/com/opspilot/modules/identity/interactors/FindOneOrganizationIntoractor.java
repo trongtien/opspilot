@@ -32,29 +32,22 @@ public class FindOneOrganizationIntoractor extends BusinessInteractor<Organizati
 	}
 
     private Organization loadDataSource(FindOneOrganizationCommand cmd) {
-        Organization organization;
-        OrganizationId id;
-        OrganizationSlug slug;
-        try {
-            if(cmd.isWithId()) {
-                id = OrganizationId.of(cmd.id());
-                organization = organizationRepository.findById(id).orElseThrow(() -> assertEmptyValue());
-            } else if(cmd.isWithSlug()) {
-                slug = OrganizationSlug.of(cmd.slug());
-                organization = organizationRepository.findBySlug(slug).orElseThrow(() -> assertEmptyValue());
-            } else {
-                id = OrganizationId.of(cmd.id());
-                slug = OrganizationSlug.of(cmd.slug());
-                organization = organizationRepository.findByIdAndSlug(id, slug).orElseThrow(() -> assertEmptyValue());
-            }
-        } catch (Exception e) {
-            throw new BusinessException(ErrorCodeEnum.INTERNAL,  null, e); 
+        if (cmd.isWithId()) {
+            return organizationRepository.findById(OrganizationId.of(cmd.id()))
+                .orElseThrow(this::organizationNotFound);
         }
 
-        return organization;
+        if (cmd.isWithSlug()) {
+            return organizationRepository.findBySlug(OrganizationSlug.of(cmd.slug()))
+                .orElseThrow(this::organizationNotFound);
+        }
+
+        return organizationRepository
+            .findByIdAndSlug(OrganizationId.of(cmd.id()), OrganizationSlug.of(cmd.slug()))
+            .orElseThrow(this::organizationNotFound);
     }
 
-    private BusinessException assertEmptyValue() {
-        return new BusinessException(ErrorCodeEnum.BAD_REQUEST, "Can not query organization"); 
+    private BusinessException organizationNotFound() {
+        return new BusinessException(ErrorCodeEnum.NOT_FOUND, "Organization not found");
     }
 }
