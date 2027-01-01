@@ -1,7 +1,7 @@
 
 CREATE TABLE identity.users
 (
-    id UUID PRIMARY KEY DEFAULT uuidv7(),
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
 
     email VARCHAR(320),
     full_name VARCHAR(255) NOT NULL,

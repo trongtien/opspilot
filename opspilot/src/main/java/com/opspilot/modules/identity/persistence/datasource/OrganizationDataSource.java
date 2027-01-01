@@ -63,4 +63,11 @@ public class OrganizationDataSource implements OrganizationRepository{
             entity
         );
     }
+
+    @Override
+    public boolean existsById(OrganizationId id) {
+        return springJpaOrganizationRepository.existsById(
+            id.value()
+        );
+    }
 }

@@ -1,7 +1,7 @@
 
 CREATE TABLE identity.organization_memberships
 (
-    id UUID PRIMARY KEY DEFAULT uuidv7(),
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
 
     organization_id UUID NOT NULL,
     user_id UUID NOT NULL,

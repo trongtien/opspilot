@@ -8,6 +8,7 @@ import com.opspilot.modules.identity.models.OrganizationSlug;
 
 public interface OrganizationRepository {
     boolean existsBySlug(OrganizationSlug slug);
+    boolean existsById(OrganizationId id);
     Optional<Organization> findById(OrganizationId id);
     Optional<Organization> findBySlug(OrganizationSlug slug);
     Organization save(Organization organization);

@@ -25,12 +25,12 @@ public interface OrganizationApiMapper {
     ChangeStatusOrganizationCommand toCommand(UUID id, ChangeStatusOrganizationRequest request);
     UpdateOrganizationCommand toCommand(UUID id, UpdateOrganizationRequest request);
     FindOneOrganizationCommand toCommand(UUID id);
-    FindOneOrganizationCommand toCommand(String Slug);
+    FindOneOrganizationCommand toCommand(String slug);
     FindOneOrganizationCommand toCommand(UUID id, String slug);
 
-    @Mapping(target = "id", expression = "java(organization.id().value())")
-    @Mapping(target = "slug", expression = "java(organization.slug().value())")
-    @Mapping(target = "name", expression = "java(organization.name().value())")
-    @Mapping(target = "status", expression = "java(organization.status().name())")
+    @Mapping(target = "id", expression = "java(organization.getId().value())")
+    @Mapping(target = "slug", expression = "java(organization.getSlug().value())")
+    @Mapping(target = "name", expression = "java(organization.getName().value())")
+    @Mapping(target = "status", expression = "java(organization.getStatus().name())")
     OrganizationResponse toResponse(Organization organization);
 }

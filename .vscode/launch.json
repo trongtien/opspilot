@@ -2,13 +2,13 @@
     "configurations": [
         {
             "type": "java",
-            "name": "Spring Boot-App<com.tranfer-api>",
+            "name": "Spring Boot-App<opspilot>",
             "request": "launch",
-            "cwd": "${workspaceFolder}",
-            "mainClass": "com.tranfer.App",
-            "projectName": "com.tranfer-api",
+            "cwd": "${workspaceFolder}/opspilot",
+            "mainClass": "com.opspilot.App",
+            "projectName": "opspilot",
             "args": "",
-            "envFile": "${workspaceFolder}/.env",
+            "envFile": "${workspaceFolder}/opspilot/.env",
             "console": "internalConsole",
             "vmArgs": "--add-opens=java.base/java.lang=ALL-UNNAMED"
         }

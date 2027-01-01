@@ -1,7 +1,7 @@
 
 CREATE TABLE identity.external_identities
 (
-    id UUID PRIMARY KEY DEFAULT uuidv7(),
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
 
     user_id UUID NOT NULL,
 
