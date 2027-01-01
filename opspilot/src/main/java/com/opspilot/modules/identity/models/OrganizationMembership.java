@@ -2,7 +2,6 @@ package com.opspilot.modules.identity.models;
 
 import java.time.Instant;
 import java.util.Objects;
-import java.util.UUID;
 
 import com.opspilot.core.BusinessException;
 import com.opspilot.core.ErrorCodeEnum;
@@ -18,43 +17,47 @@ import lombok.Getter;
 public class OrganizationMembership {
     private final OrganizationMembershipId id;
     private final OrganizationId organizationId;
-    private final UUID userId;
-    private final UUID invitedByUserId;
+    private final UserId userId;
+    private final UserId invitedByUserId;
     private MembershipStatus status;
     private final Instant invitedAt;
     private Instant joinedAt;
     private final Instant createdAt;
     private Instant updatedAt;
+    // null until the membership has been persisted
+    private final Long version;
 
     public static OrganizationMembership of(
             OrganizationMembershipId id,
             OrganizationId organizationId,
-            UUID userId,
-            UUID invitedByUserId,
+            UserId userId,
+            UserId invitedByUserId,
             MembershipStatus status,
             Instant invitedAt,
             Instant joinedAt,
             Instant createdAt,
-            Instant updatedAt) {
+            Instant updatedAt,
+            Long version) {
 
         return OrganizationMembership.builder()
                 .id(Objects.requireNonNull(id))
                 .organizationId(Objects.requireNonNull(organizationId))
                 .userId(Objects.requireNonNull(userId))
                 .status(Objects.requireNonNull(status))
-                .invitedByUserId(Objects.requireNonNull(invitedByUserId))
-                .invitedAt(Objects.requireNonNull(invitedAt))
-                .joinedAt(Objects.requireNonNull(joinedAt))
+                .invitedByUserId(invitedByUserId)
+                .invitedAt(invitedAt)
+                .joinedAt(joinedAt)
                 .createdAt(Objects.requireNonNull(createdAt))
                 .updatedAt(Objects.requireNonNull(updatedAt))
+                .version(version)
                 .build();
     }
 
     public static OrganizationMembership invite(
             OrganizationMembershipId id,
             OrganizationId organizationId,
-            UUID userId,
-            UUID invitedByUserId,
+            UserId userId,
+            UserId invitedByUserId,
             Instant now) {
         Objects.requireNonNull(id);
         Objects.requireNonNull(organizationId);
@@ -78,8 +81,8 @@ public class OrganizationMembership {
     public static OrganizationMembership create(
             OrganizationMembershipId id,
             OrganizationId organizationId,
-            UUID userId,
-            UUID invitedByUserId,
+            UserId userId,
+            UserId invitedByUserId,
             Instant now) {
 
         return OrganizationMembership.builder()
@@ -89,7 +92,7 @@ public class OrganizationMembership {
                 .status(MembershipStatus.ACTIVE)
                 .invitedByUserId(Objects.requireNonNull(invitedByUserId))
                 .invitedAt(now)
-                .joinedAt(null)
+                .joinedAt(now)
                 .createdAt(now)
                 .updatedAt(now)
                 .build();
@@ -118,5 +121,8 @@ public class OrganizationMembership {
 
         this.status = s;
         this.updatedAt = now;
+        if (s == MembershipStatus.ACTIVE && this.joinedAt == null) {
+            this.joinedAt = now;
+        }
     }
 }

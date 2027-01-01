@@ -88,7 +88,7 @@ public class Organization {
         }
 
         var now = Instant.now();
-        this.status = s;
+        this.status = s;  
         this.updatedAt = now;
         if(s == OrganizationStatus.DELETED) {
             this.deletedAt = now;
