@@ -19,7 +19,6 @@ import com.opspilot.modules.identity.port.OrganizationRepository;
 
 @Service
 public class CreateOrganizationIntoractor extends BusinessInteractor<Organization,CreateOrganizationCommand>{
-
     private final OrganizationDataSource organizationDataSource;
     private final DateTimeService dateTimeService;
     private final OrganizationRepository organizationRepository;

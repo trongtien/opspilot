@@ -5,6 +5,11 @@ import java.util.stream.Collectors;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 
 public class ApiResponses {
+
+    public static ResponseDTO<?> Ok(Object data) {
+        var meta = new MetadataDTO(null, ErrorCodeEnum.SUCCESS);
+        return  ResponseDTO.builder().data(data).meta(meta).build(); 
+    }
     public static ResponseDTO<?> Ok(Object data, String message) {
         var meta = new MetadataDTO(message, ErrorCodeEnum.SUCCESS);
         return  ResponseDTO.builder().data(data).meta(meta).build(); 
